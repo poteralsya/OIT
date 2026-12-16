@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>My Playground</title>
+    <style>
+      body {
+        margin: 20px;
+        font-family: sans-serif;
+      }
+
+      .main-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+      }
+
+      #mainPhoto {
+        width: 600px;
+        height: 360px;
+        object-fit: cover;
+        display: block;
+      }
+
+      button {
+        width: 36px;
+        height: 32px;
+        background-color: #efefef;
+        color: #333;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #e2e2e2;
+      }
+
+      ul {
+        display: flex;
+        justify-content: space-between;
+        width: 600px;
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0 42px; 
+      }
+
+      li img {
+        width: 140px;
+        height: 85px;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+
+      li:hover img {
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-row">
+      <button onclick="changePhoto(false);">&lt;</button>
+      <img src="https://avatars.mds.yandex.net/i?id=c33086c5b2e5c0d76c5c306f6f0f4eb5adc83c5d-3858847-images-thumbs&n=13" alt="" id="mainPhoto">
+      <button onclick="changePhoto(true);">&gt;</button>
+    </div>
+
+    <ul>
+      <li><img src="https://avatars.mds.yandex.net/i?id=c33086c5b2e5c0d76c5c306f6f0f4eb5adc83c5d-3858847-images-thumbs&n=13" alt="" onclick="choosePhoto(0);"></li>
+      <li><img src="https://avatars.mds.yandex.net/i?id=d45f2cb92418b3aa4fc9eeb034c36d42ef8633f3-4012073-images-thumbs&n=13" alt="" onclick="choosePhoto(1);"></li>
+      <li><img src="https://avatars.mds.yandex.net/i?id=899146296e210d94a68d101819d32d917dd6aaa8-13095555-images-thumbs&n=13" alt="" onclick="choosePhoto(2);"></li>
+      <li><img src="https://avatars.mds.yandex.net/i?id=715578a8b288face19d0dad789e0f03bc123b179-11842117-images-thumbs&n=13" alt="" onclick="choosePhoto(3);"></li>
+    </ul>
+
+    <script>
+      const URLS = [
+        "https://avatars.mds.yandex.net/i?id=c33086c5b2e5c0d76c5c306f6f0f4eb5adc83c5d-3858847-images-thumbs&n=13",
+        "https://avatars.mds.yandex.net/i?id=d45f2cb92418b3aa4fc9eeb034c36d42ef8633f3-4012073-images-thumbs&n=13",
+        "https://avatars.mds.yandex.net/i?id=899146296e210d94a68d101819d32d917dd6aaa8-13095555-images-thumbs&n=13",
+        "https://avatars.mds.yandex.net/i?id=715578a8b288face19d0dad789e0f03bc123b179-11842117-images-thumbs&n=13"
+      ];
+
+      let i = 0;
+      const mainPhoto = document.getElementById("mainPhoto");
+
+      function choosePhoto(index) {
+        i = index;
+        mainPhoto.src = URLS[i];
+      }
+
+      function changePhoto(bool) {
+        if (bool) {
+          i++;
+          if (i >= URLS.length) i = 0;
+        } else {
+          i--;
+          if (i < 0) i = URLS.length - 1;
+        }
+        mainPhoto.src = URLS[i];
+      }
+    </script>
+  </body>
+</html>
